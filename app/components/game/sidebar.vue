@@ -1,29 +1,10 @@
 <script setup lang="ts">
 const gameStore = useGameStore()
-const { koboldUrl, mode, storySetting } = useRuntimeConfigState()
 </script>
 
 <template>
   <div :class="$style.GameSidebar">
-    <UiInput
-      key="koboldUrl"
-      v-model="koboldUrl"
-      placeholder="Kobold API URL"
-    />
-    <select v-model="mode">
-      <option value="direct">
-        Direct
-      </option>
-      <option value="proxy">
-        Proxy
-      </option>
-    </select>
-
-    <UiInput
-      key="storySetting"
-      v-model="storySetting"
-      placeholder="Story Setting"
-    />
+    <GameOptions />
 
     <UiButton
       :disabled="gameStore.isLoading"
@@ -36,30 +17,21 @@ const { koboldUrl, mode, storySetting } = useRuntimeConfigState()
       <p>Loading...</p>
     </section>
 
-    <div :class="$style.main">
-      <h3>Characters</h3>
+    <GameCharacterPanel />
 
-      <div
-        v-for="c in gameStore.characters"
-        :key="c.id"
-        :class="{ active: c.id === gameStore.selectedCharacterId }"
-        @click="gameStore.selectedCharacterId = c.id"
-      >
-        {{ c.name }}
-      </div>
-
-      <UiButton
-        v-if="gameStore.selectedCharacterId"
-        @click="gameStore.accuse(gameStore.selectedCharacterId)"
-      >
-        Accuse
-      </UiButton>
-    </div>
+    <UiButton
+      v-if="gameStore.selectedCharacterId"
+      @click="gameStore.accuse(gameStore.selectedCharacterId)"
+    >
+      Accuse
+    </UiButton>
   </div>
 </template>
 
 <style lang="scss" module>
   .GameSidebar {
-    //
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
   }
 </style>

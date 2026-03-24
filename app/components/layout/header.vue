@@ -4,7 +4,7 @@
 
 <template>
   <header :class="$style.Header">
-    <div :class="[$style.wrapper, 'container']">
+    <div :class="$style.wrapper">
       <div :class="$style.title">
         <NuxtLink
           to="/"
@@ -24,6 +24,7 @@
     top: 0;
     left: 0;
     width: 100%;
+    padding: 0 1.2rem;
     background: $bg-secondary;
     border-bottom: .1rem solid $border;
     z-index: 100;
@@ -39,7 +40,6 @@
 
     @include respond-to(mobile) {
       height: $header-h-m;
-      padding: 0 0 0 $padding-m;
     }
   }
 

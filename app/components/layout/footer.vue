@@ -4,7 +4,7 @@
 
 <template>
   <footer :class="$style.Footer">
-    <div :class="[$style.wrapper, 'container']">
+    <div :class="$style.wrapper">
       created by
       <NuxtLink
         :class="$style.link"
@@ -30,6 +30,7 @@
     align-items: center;
     justify-content: flex-end;
     height: $footer-h;
+    padding: 0 1.2rem;
     color: $text-secondary;
     font-size: 1.2rem;
     font-weight: 300;

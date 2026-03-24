@@ -1,0 +1,50 @@
+{
+  "scene": "Inside the Japanese Imperator Palace",
+  "characters": [
+    {
+      "id": "c1",
+      "name": "Katsuo Sakurai",
+      "personality": "Cunning and manipulative",
+      "background": "A high-ranking palace official",
+      "isKiller": false,
+      "alibi": "He was attending an urgent meeting with the Imperator",
+      "lieStyle": "Overly polite and calm"
+    },
+    {
+      "id": "c2",
+      "name": "Miyuki Otoshi",
+      "personality": "A loyal servant",
+      "background": "A palace maid",
+      "isKiller": false,
+      "alibi": "Assisting the Imperator with her personal tasks",
+      "lieStyle": "Nervously deflects"
+    },
+    {
+      "id": "c3",
+      "name": "Yuki Hikari",
+      "personality": "A charming diplomat",
+      "background": "A foreign diplomat",
+      "isKiller": false,
+      "alibi": "Attending a diplomatic function outside the palace",
+      "lieStyle": "Aggressively denies any involvement"
+    },
+    {
+      "id": "c4",
+      "name": "Akira Kurogane",
+      "personality": "A stoic warrior",
+      "background": "A palace guard",
+      "isKiller": false,
+      "alibi": "On duty patrol outside the palace",
+      "lieStyle": "Silent and unreadable"
+    },
+    {
+      "id": "c5",
+      "name": "Kiyomi Hikage",
+      "personality": "A mysterious sorceress",
+      "background": "A court sorceress",
+      "isKiller": true,
+      "alibi": "Performing a ritual for the Imperator's health",
+      "lieStyle": "Deceptively innocent and naive"
+    }
+  ]
+}
