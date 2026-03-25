@@ -10,9 +10,9 @@ export const streamKobold = async (
     stream?: boolean
   },
 ) => {
-  const { mode, koboldUrl } = useRuntimeConfigState()
+  const { mode, apiUrl } = useRuntimeConfigState()
 
-  const url = mode.value === 'proxy' ? '/api/kobold/stream' : `${koboldUrl.value}/api/extra/generate/stream`
+  const url = mode.value === 'proxy' ? '/api/kobold/stream' : `${apiUrl.value}/api/extra/generate/stream`
 
   const res = await fetch(url, {
     method: 'POST',

@@ -1,23 +1,22 @@
 <script setup lang="ts">
-const { koboldUrl, mode, storySetting } = useRuntimeConfigState()
+const { apiUrl, mode, storySetting } = useRuntimeConfigState()
 </script>
 
 <template>
   <div :class="$style.GameOptions">
     <div :class="$style.row">
       <UiInput
-        key="koboldUrl"
-        v-model="koboldUrl"
-        placeholder="Kobold API URL"
+        key="apiUrl"
+        v-model="apiUrl"
+        placeholder="API URL"
       />
-      <select v-model="mode">
-        <option value="direct">
-          Direct
-        </option>
-        <option value="proxy">
-          Proxy
-        </option>
-      </select>
+
+      <UiSelect
+        key="mode"
+        v-model="mode"
+        :options="['direct', 'proxy']"
+        placeholder="Mode"
+      />
     </div>
 
     <UiInput
@@ -36,7 +35,8 @@ const { koboldUrl, mode, storySetting } = useRuntimeConfigState()
   }
 
   .row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 10rem;
     gap: 1.2rem;
   }
 </style>

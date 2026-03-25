@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const inputValue = ref('')
+const selectValue = ref('')
 const inputSliderValue = ref(50)
 </script>
 
@@ -21,7 +22,12 @@ const inputSliderValue = ref(50)
       </UiButton>
       <UiInput
         v-model="inputValue"
-        label="Test Input"
+        placeholder="Test Input"
+      />
+      <UiSelect
+        v-model="selectValue"
+        :options="['Option 1', 'Option 2', 'Option 3']"
+        placeholder="Test Select"
       />
       <UiInputSlider
         v-model="inputSliderValue"
