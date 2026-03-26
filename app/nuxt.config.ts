@@ -63,6 +63,16 @@ export default defineNuxtConfig({
     '~/assets/scss/common.scss',
   ],
 
+  runtimeConfig: {
+    apiUrl: 'http://127.0.0.1:8000',
+    apiImgUrl: 'http://127.0.0.1:7860',
+  },
+
+  devServer: {
+    host: '0.0.0.0',
+    port: 3000,
+  },
+
   compatibilityDate: '2025-03-09',
 
   /* Миксины и переменные доступны во всех компонентах и во всех scss файлах */

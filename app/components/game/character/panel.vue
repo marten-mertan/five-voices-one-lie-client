@@ -2,12 +2,16 @@
 import { characters } from '~/assets/json/mock/init.json'
 
 const gameStore = useGameStore()
+
+const chars = computed(() => {
+  return gameStore.characters.length ? gameStore.characters : characters
+})
 </script>
 
 <template>
   <div :class="$style.GameCharacterPanel">
     <GameCharacterCard
-      v-for="character in characters"
+      v-for="character in chars"
       :key="character.id"
       :character="character"
       :is-active="character.id === gameStore.selectedCharacterId"

@@ -50,16 +50,11 @@ const fixMissingCommas = (text: string) => {
   )
 }
 
-export const cleanCharacterReply = (text: string, name: string) => {
-  let cleaned = text.trimStart()
-
-  const prefixRegex = /^([^:\r\n]+:\s*)+/m
-  cleaned = cleaned.replace(prefixRegex, '')
-
-  if (name) {
-    const nameRegex = new RegExp(`^(${name}:\\s*)+`, 'i')
-    cleaned = cleaned.replace(nameRegex, '')
-  }
-
-  return cleaned.trim()
+export const cleanCharacterReply = (text: string) => {
+  return text
+    .replace(/\*.*?\*/g, '')
+    .replace(/Player:.*$/gim, '')
+    .replace(/^[^"]*?:\s*/g, '')
+    .split('\n')[0]
+    .trim()
 }

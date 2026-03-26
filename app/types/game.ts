@@ -16,11 +16,14 @@ export interface IGameState {
 export interface ICharacter {
   id: string
   name: string
+  personality: string
+  background: string
+  appearance: string
+  speechStyle: string
   isKiller: boolean
   alibi: string
   lieStyle: string
-  personality: string
-  background: string
+  image?: string
 }
 
 export interface ICaseTruth {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { apiUrl, mode, storySetting } = useRuntimeConfigState()
+const { apiUrl, mode, storySetting, apiImgUrl } = useRuntimeConfigState()
 </script>
 
 <template>
@@ -18,6 +18,12 @@ const { apiUrl, mode, storySetting } = useRuntimeConfigState()
         placeholder="Mode"
       />
     </div>
+
+    <UiInput
+      key="apiImgUrl"
+      v-model="apiImgUrl"
+      placeholder="API Image URL"
+    />
 
     <UiInput
       key="storySetting"

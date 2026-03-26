@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import type { IGameState, ICharacter } from '~/types/game'
 import { streamKobold } from '~/assets/ts/services/kobold/stream'
+import { generateImages } from '~/assets/ts/services/sd/generateImage'
 import { cleanCharacterReply, safeParse } from '~/assets/ts/core/ai/helpers'
 import { buildCasePrompt, buildCharacterPrompt } from '~/assets/ts/core/prompt/builders'
 import { GEN_PRESETS } from '~/assets/ts/services/kobold/presets'
@@ -43,21 +44,16 @@ export const useGameStore = defineStore('game', {
 
       const killerId = data.characters.find((c: ICharacter) => c.isKiller)?.id
 
-      console.log('Killer ID:', killerId)
-
       this.caseTruth = {
         killerId: killerId,
       }
 
       this.characters = data.characters.map((c: ICharacter) => ({
-        id: c.id,
-        name: c.name,
-        personality: c.personality,
-        background: c.background,
-        alibi: c.alibi,
-        lieStyle: c.lieStyle,
-        isKiller: c.isKiller,
+        ...c,
+        image: '',
       }))
+
+      await generateImages(this.characters)
 
       this.scene = data.scene
 
@@ -94,7 +90,7 @@ export const useGameStore = defineStore('game', {
         GEN_PRESETS.DIALOG,
       )
 
-      this.lastMessage = cleanCharacterReply(this.lastMessage, character.name)
+      this.lastMessage = cleanCharacterReply(this.lastMessage)
 
       if (!this.history[id]) {
         this.history[id] = []
@@ -108,9 +104,9 @@ export const useGameStore = defineStore('game', {
 
     accuse(characterId: string) {
       if (characterId === this.caseTruth.killerId) {
-        this.lastMessage = 'Вы раскрыли дело. Убийца пойман.'
+        this.lastMessage = 'You caught the killer! Congratulations!'
       } else {
-        this.lastMessage = 'Вы ошиблись. Убийца избежал наказания.'
+        this.lastMessage = 'That character is not the killer.'
       }
     },
   },

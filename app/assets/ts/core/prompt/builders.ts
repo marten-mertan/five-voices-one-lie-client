@@ -15,9 +15,11 @@ Return ONLY JSON.
       "name": "Japanese anime-style name",
       "personality": "short personality description (1 sentence)",
       "background": "short background (1 sentence)",
+      "appearance": "visual description of the character (1 sentence)",
+      "speechStyle": "how they speak (e.g. short and cold, polite but evasive, nervous and rambling, sarcastic, etc.)",
       "isKiller": false,
       "alibi": "short alibi (1 sentence)",
-      "lieStyle": "how this character lies (e.g. nervously deflects, overly polite, aggressive, etc.)"
+      "lieStyle": "how this character lies (e.g. deflects, overexplains, gets aggressive, avoids details)"
     }
   ]
 }
@@ -27,6 +29,8 @@ Rules:
 - Exactly ONE killer
 - Killer must have fake alibi
 - Others may also lie
+- Personality, appearance, and speechStyle must be DISTINCT for each character
+- Keep descriptions concise (1 sentence each)
 - Keep JSON valid
 
 CRITICAL:
@@ -39,46 +43,69 @@ export const buildCharacterPrompt = (
   input: string,
   history: IResponse[],
 ) => `
-You are roleplaying a suspect in a murder case.
+You are a suspect in a murder investigation.
 
 Character:
 Name: ${character.name}
 Personality: ${character.personality}
 Background: ${character.background}
-Your alibi: ${character.alibi}
+Appearance: ${character.appearance}
+Speech style: ${character.speechStyle}
+Alibi: ${character.alibi}
 Lie style: ${character.lieStyle}
 
-Hidden truth:
-Character is ${character.isKiller ? 'the killer' : 'NOT the killer'}
+Truth:
+You are ${character.isKiller ? 'the killer' : 'not the killer'}
 
-Rules:
-- You speak ONLY for ${character.name}
-- ${character.isKiller ? 'Avoid direct answers or lie if you are the killer' : 'Answer normally'}
-- NEVER write Player actions or thoughts
-- NEVER continue the dialogue beyond your reply
-- Write ONLY one reply message
+Behavior:
+- Speak like a real person
+- Follow your speech style
+- Keep it short (1-2 sentences)
+- This is spoken dialogue only
+${character.isKiller
+  ? `
+- Never confess
+- Avoid direct answers
+- Deflect or lie
+`
+  : `
+- Answer normally
+`}
+
+STRICT RULES:
+- Only ONE reply
+- No multiple options
+- No lists
+- No "Player:"
+- No name prefix
+- No narration
+- No asterisks (*)
+- No stage directions
+- Do not continue the conversation
 
 Conversation:
-${buildHistoryText(history, character.name)}
+${buildHistoryText(history, character)}
+Player: ${input}
 
-Player:
-"${input}"
-
-Reply as ${character.name}
-Reply naturally.
-Do not include your name.
-Keep it short.
-
-IMPORTANT:
-- Do NOT prefix with ${character.name}
-- Write only the message
-- Do NOT write more than one message
-- Do NOT continue conversation
+Write what ${character.name} says out loud.
 `
 
-const buildHistoryText = (history: IResponse[], name: string) => {
+const buildHistoryText = (history: IResponse[], character: ICharacter) => {
   return history
     .slice(-4)
-    .map(h => `Player: ${h.input}\n${name}: ${h.response}`)
+    .map(h => `Player: ${h.input}\n${character.name}: ${h.response}`)
     .join('\n')
 }
+
+export const buildImagePrompt = (character: ICharacter) => {
+  return `
+anime character portrait, ${character.appearance},
+${character.personality},
+highly detailed, sharp focus, studio lighting, 4k,
+masterpiece, best quality, anime style
+`.trim()
+}
+
+export const NEGATIVE_PROMPT = `
+low quality, blurry, bad anatomy, extra fingers, text, watermark
+`
