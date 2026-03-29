@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// TODO: Remove MOCK DATA after tests
 import { characters } from '~/assets/json/mock/init.json'
 
 const gameStore = useGameStore()

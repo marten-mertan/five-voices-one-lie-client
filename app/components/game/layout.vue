@@ -30,5 +30,6 @@
     display: flex;
     flex-direction: column;
     padding: 1.2rem;
+    background: radial-gradient(circle at center, rgba(20, 20, 20, 0.4), transparent)
   }
 </style>

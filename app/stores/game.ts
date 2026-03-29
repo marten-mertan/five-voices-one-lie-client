@@ -79,18 +79,18 @@ export const useGameStore = defineStore('game', {
         charHistory,
       )
 
-      this.lastMessage = ''
+      let message = ''
 
       await streamKobold(
         prompt,
         (t) => {
-          this.lastMessage += t
+          message += t
         },
         undefined,
         GEN_PRESETS.DIALOG,
       )
 
-      this.lastMessage = cleanCharacterReply(this.lastMessage)
+      message = cleanCharacterReply(message)
 
       if (!this.history[id]) {
         this.history[id] = []
@@ -98,7 +98,7 @@ export const useGameStore = defineStore('game', {
 
       this.history[id].push({
         input,
-        response: this.lastMessage,
+        response: message,
       })
     },
 

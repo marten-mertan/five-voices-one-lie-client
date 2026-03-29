@@ -1,0 +1,12 @@
+{
+  "history": [
+    {
+      "input":"Hello!",
+      "response":"Greetings. The shadows conceal many secrets. My presence here is mere coincidence. I was observing the palace from afar, seeking intel for my allies. Any accusation of involvement in the murder is false. My hands are unstained by blood."
+    },
+    {
+      "input":"Are you a killer?",
+      "response":"I am no killer, my intentions are solely for the benefit of my clan and the peace of the realm. My actions are guided by duty and honor, never to harm innocent lives."
+    }
+  ]
+}

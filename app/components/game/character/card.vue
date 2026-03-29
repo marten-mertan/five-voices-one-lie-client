@@ -31,7 +31,8 @@ const setActive = (id: string) => {
       v-if="props.character.image"
       :src="props.character.image"
       :class="$style.image"
-    />
+      alt="Character Image"
+    >
 
     <div :class="$style.name">
       {{ props.character.name }}
@@ -45,9 +46,14 @@ const setActive = (id: string) => {
     flex-direction: column;
     align-items: center;
     cursor: pointer;
+    transition: color $default-transition;
 
     &._active {
       color: $accent;
+
+      .image {
+        border-color: $accent;
+      }
     }
   }
 
@@ -56,6 +62,8 @@ const setActive = (id: string) => {
     height: auto;
     object-fit: cover;
     border-radius: .8rem;
+    border: .2rem solid transparent;
+    transition: border $default-transition;
   }
 
   .name {
